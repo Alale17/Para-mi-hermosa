@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa 🌹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(244, 143, 177, 0.25);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            z-index: 10;
+            border: 2px solid #ffb7ce;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #5d4037;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: #ff6584;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-2px);
+        }
+
+        .form-section {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb7ce;
+            text-align: left;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #d81b60;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-card {
+            border: 2px solid #ffb7ce;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #5d4037;
+        }
+
+        .option-card:hover {
+            background: #ffeef2;
+        }
+
+        .option-card.selected {
+            background: #ff6584;
+            color: white;
+            border-color: #d81b60;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7ce;
+            border-radius: 10px;
+            outline: none;
+            color: #4e342e;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #d81b60;
+        }
+
+        .success-screen {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .success-screen h2 {
+            color: #d81b60;
+            margin-bottom: 15px;
+        }
+
+        .summary-box {
+            background: #ffeef2;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #ff6584;
+            text-align: left;
+            margin-bottom: 20px;
+            color: #4e342e;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rose {
+            position: absolute;
+            font-size: 25px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { top: 110%; transform: translateX(80px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="introState">
+            <h1>¡Feliz primer mes, mi amor! 🌹</h1>
+            <p>No te imaginas lo rápido que se me pasaron estas semanas, pero sobre todo, lo increíblemente bonito que ha sido pasar a su lado. Gracias por cada risa, por cada mensaje y por hacerme sentir tan cómodo y feliz a tu lado desde el primer día. Me gustas muchísimo y me encanta cómo somos cuando estamos juntos. Estoy muy emocionado por todo lo que nos falta por vivir. La amo mucho Jazmin muaaaa.</p>
+            <button class="btn" onclick="showForm()">A ver, dale aquí ❤️</button>
+        </div>
+
+        <div class="form-section" id="appointmentForm">
+            <h2 style="color: #d81b60; text-align: center; margin-bottom: 20px; font-size: 1.2rem;">¿Qué hacemos hoy? ✨</h2>
+            
+            <div class="form-group">
+                <label>1. ¿Qué plan te provoca más para hoy en la noche?</label>
+                <div class="options-container">
+                    <div class="option-card" onclick="selectPlan('Ver pelis o alguna serie 🎬', this)">🎬 Ver una peli o serie juntos</div>
+                    <div class="option-card" onclick="selectPlan('Jugar en línea 🎮', this)">🎮 Jugar algo un rato</div>
+                    <div class="option-card" onclick="selectPlan('Ya sabe a lo que me refiero 🔥', this)">🔥 Hacer algo rico</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label id="detailLabel">2. ¿Qué tienes en mente?</label>
+                <input type="text" id="detailInput" placeholder="Dime el nombre de la peli, el juego o lo que quieras...">
+            </div>
+
+            <div class="form-group">
+                <label>3. ¿Qué más me quieres decir para hoy? 🥰</label>
+                <textarea id="opinionInput" rows="3" placeholder="Escríbeme lo que quieras, te leo..."></textarea>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" onclick="submitCita()">¡Listo, ya quedó! 🌹</button>
+            </div>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+            <h2>Listo mi amor muaaaaaaa😍</h2>
+            <p>Ya me llegó todo el reporte. Así quedó nuestro plan para hoy:</p>
+            <div class="summary-box" id="summaryBox"></div>
+            <p><strong>Me haces muy feliz. ¡Te amo muchísimo! ❤️</strong></p>
+        </div>
+    </div>
+
+    <script>
+        let planSeleccionado = '';
+
+        function showForm() {
+            document.getElementById('introState').style.display = 'none';
+            document.getElementById('appointmentForm').style.display = 'block';
+        }
+
+        function selectPlan(plan, element) {
+            planSeleccionado = plan;
+            document.querySelectorAll('.option-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const detailLabel = document.getElementById('detailLabel');
+            const detailInput = document.getElementById('detailInput');
+            
+            if(plan.includes('Jugar')) {
+                detailLabel.textContent = '2. ¿Qué juego te gustaría jugar hoy?';
+                detailInput.placeholder = 'Ej: Minecraft, o el que tú quieras...';
+            } else if (plan.includes('Ya sabe')) {
+                detailLabel.textContent = '2. ¿Cómo le gustaría que nos comamos hoy?';
+                detailInput.placeholder = 'Ej: Algo deli? c:...';
+            } else {
+                detailLabel.textContent = '2. ¿Qué película o serie quieres ver?';
+                detailInput.placeholder = 'Ej: Una de terror, de romance, anime...';
+            }
+        }
+
+        function submitCita() {
+            const detalle = document.getElementById('detailInput').value.trim();
+            const opinion = document.getElementById('opinionInput').value.trim();
+
+            if(!planSeleccionado) {
+                alert('¡Elige un plan primero, mi amor! 😘');
+                return;
+            }
+            if(!detalle) {
+                alert('Escríbeme qué peli, juego o 🔥 para irlo preparando. ❤️');
+                return;
+            }
+
+            document.getElementById('appointmentForm').style.display = 'none';
+            document.getElementById('successScreen').style.display = 'block';
+
+            const notaFinal = opinion ? opinion : "¡Que ya empiece ya! 😍";
+            
+            document.getElementById('summaryBox').innerHTML = `
+                🌹 <b>El plan:</b> ${planSeleccionado}<br>
+                💡 <b>Lo que haremos:</b> ${detalle}<br>
+                💬 <b>Lo que me dijiste:</b> "${notaFinal}"<br>
+                ⏰ <b>Cuándo:</b> ¡Hoy mismo!
+            `;
+
+            // --- CÓDIGO DE WHATSAPP ---
+            // Pon tu número aquí con el código de tu país (sin el signo +). 
+            // Ej: para Ecuador (593) seguido de tu número móvil: 593999999999
+            const tuTelefono = "593993400877"; 
+
+            // Estructuramos el mensaje que te va a llegar
+            const mensajeWhatsapp = `Mi amor ❤️ Aquí está lo que elegí para hoy:\n\n` +
+                                    `🌹 *El plan:* ${planSeleccionado}\n` +
+                                    `💡 *Lo que haremos:* ${detalle}\n` +
+                                    `💬 *Mi nota:* "${notaFinal}"\n\n` +
+                                    `(aqui puede poner lo que quiera mi amor jsajsj) ❤️`;
+
+            // Codificamos el texto para que sea compatible con una URL
+            const mensajeCodificado = encodeURIComponent(mensajeWhatsapp);
+            
+            // Creamos el enlace directo a la API de WhatsApp
+            const enlaceUrl = `https://api.whatsapp.com/send?phone=${tuTelefono}&text=${mensajeCodificado}`;
+
+            // Abrimos WhatsApp automáticamente en una pestaña nueva
+            setTimeout(() => {
+                window.open(enlaceUrl, '_blank');
+            }, 800); // Un pequeño retraso de casi 1 segundo para que vea la animación de éxito primero
+        }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('rose');
+            rose.innerText = '🌹';
+            rose.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 12 + 18;
+            rose.style.fontSize = `${size}px`;
+            const duration = Math.random() * 4 + 4;
+            rose.style.animationDuration = `${duration}s`;
+            const delay = Math.random() * 2;
+            rose.style.animationDelay = `${delay}s`;
+
+            document.body.appendChild(rose);
+            setTimeout(() => { rose.remove(); }, (duration + delay) * 1000);
+        }
+        setInterval(createRose, 400);
+    </script>
+</body>
+</html>
